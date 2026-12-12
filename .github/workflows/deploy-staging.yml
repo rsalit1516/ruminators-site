@@ -1,0 +1,36 @@
+name: Deploy to staging (Azure Static Web Apps)
+
+# Every push to `develop` deploys to the staging app. Staging is for review only: it carries a
+# noindex header and a disallow-all robots.txt (NOINDEX=true at build time), and has no login.
+on:
+  push:
+    branches:
+      - develop
+
+concurrency:
+  group: deploy-staging
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Build and deploy (staging)
+    runs-on: ubuntu-latest
+    environment:
+      name: staging
+      url: https://mango-grass-03f7fd60f.3.azurestaticapps.net
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and deploy
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          action: upload
+          app_location: /
+          api_location: ""
+          output_location: ""
+        env:
+          NOINDEX: "true"
