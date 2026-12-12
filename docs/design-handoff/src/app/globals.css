@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   The Ruminators — "Groove Collage — Night" tokens
+   Same naming pattern as the Setlists app (shadcn-style CSS vars),
+   mapped into Tailwind v4 with @theme inline.
+   If the repo already has a globals.css, MERGE these variables in.
+------------------------------------------------------------------- */
+
+:root {
+  --background: #12161f;
+  --card: #1b1f29;
+  --chip: #292e38;
+  --border: #2e333d;
+  --input: #383d48;
+
+  --foreground: #eeebe4;
+  --muted-foreground: #c9c6bf;
+  --subtle-foreground: #a3a9b4;
+
+  --primary: #c8635d;            /* coral */
+  --primary-foreground: #130807;
+  --coral-soft: #f5a69f;         /* coral text on dark */
+  --coral-tint: #f8c2bb;
+
+  --sage: #6fb07d;
+  --sage-soft: #88ca95;
+  --forest: #1f3d2b;
+  --forest-deep: #172a1f;
+  --forest-card: #203a2b;
+  --forest-line: #24402f;
+  --forest-muted: #c3d0c4;
+
+  --slate: #5870a6;
+  --print: #fffdf7;              /* photo print border */
+
+  --ring: #c8635d;
+  --radius: 0.625rem;            /* 10px, matches Setlists */
+}
+
+/* Optional future light theme (see reference/home-day.html). Not in phase 1. */
+[data-theme="day"] {
+  --background: #eef0e4;
+  --card: #fbfbf5;
+  --chip: #e3e7d8;
+  --border: #cdd3c0;
+  --input: #17221c;
+  --foreground: #17221c;
+  --muted-foreground: #34473a;
+  --subtle-foreground: #4d5f52;
+  --coral-soft: #a8453f;
+  --sage: #2f5a3c;
+  --sage-soft: #2f5a3c;
+  --forest: #2f5a3c;
+  --forest-deep: #1f3d2b;
+  --forest-card: #284a35;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-card: var(--card);
+  --color-chip: var(--chip);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-subtle-foreground: var(--subtle-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-coral-soft: var(--coral-soft);
+  --color-coral-tint: var(--coral-tint);
+  --color-sage: var(--sage);
+  --color-sage-soft: var(--sage-soft);
+  --color-forest: var(--forest);
+  --color-forest-deep: var(--forest-deep);
+  --color-forest-card: var(--forest-card);
+  --color-forest-line: var(--forest-line);
+  --color-forest-muted: var(--forest-muted);
+  --color-slate: var(--slate);
+  --color-print: var(--print);
+  --color-ring: var(--ring);
+
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-public-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --radius-md: var(--radius);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--coral-soft); }
+  a:hover { color: #ffd2cc; }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; border-radius: 4px; }
+}
+
+/* Staff line draw-in */
+@keyframes staff-draw {
+  from { stroke-dashoffset: 2400; }
+  to   { stroke-dashoffset: 0; }
+}
+.staff-draw path {
+  stroke-dasharray: 2400;
+  animation: staff-draw 5s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .staff-draw path { animation: none; stroke-dasharray: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* Hero atmosphere: glows + fine grain */
+.hero-atmosphere {
+  background:
+    radial-gradient(900px 560px at 82% 20%, rgb(88 112 166 / 0.26), transparent 70%),
+    radial-gradient(800px 520px at 6% 92%, rgb(200 99 93 / 0.2), transparent 70%);
+}
+.grain {
+  background-image: radial-gradient(rgb(238 235 228 / 0.05) 1px, transparent 1.2px);
+  background-size: 5px 5px;
+}
