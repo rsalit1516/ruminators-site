@@ -2,43 +2,113 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+/* The site is dark-only ("Groove Collage — Night", ADR 0001); <html> carries .dark so shadcn's
+   dark: variants apply. Palette and radius match the setlists app. */
 @custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #12161f;
+  --foreground: #eeebe4;
+  --card: #1b1f29;
+  --card-foreground: #eeebe4;
+  --popover: #1b1f29;
+  --popover-foreground: #eeebe4;
+  --primary: #c8635d;
+  --primary-foreground: #130807;
+  --secondary: #292e38;
+  --secondary-foreground: #eeebe4;
+  --muted: #292e38;
+  --muted-foreground: #c9c6bf;
+  --accent: #222733;
+  --accent-foreground: #eeebe4;
+  --destructive: #f5a69f;
+  --border: #2e333d;
+  --input: #383d48;
+  --ring: #c8635d;
+  --radius: 0.625rem;
+
+  --chip: #292e38;
+  --subtle-foreground: #a3a9b4;
+
+  /* Coral #c8635d is too dark for small text on navy: use coral-soft for text and links. */
+  --coral-soft: #f5a69f;
+  --coral-tint: #f8c2bb;
+  --coral-hover: #ffd2cc;
+
+  --sage: #6fb07d;
+  --sage-soft: #88ca95;
+  --forest: #1f3d2b;
+  --forest-deep: #172a1f;
+  --forest-card: #203a2b;
+  --forest-line: #24402f;
+  --forest-muted: #c3d0c4;
+  --forest-text: #dfe6dc;
+  --slate: #5870a6;
+
+  /* Photo prints: white border, dark ink for captions, muted tints behind missing photos. */
+  --print: #fffdf7;
+  --print-ink: #17221c;
+  --print-ink-muted: #4d5f52;
+  --tint-forest: #26332b;
+  --tint-slate: #262d40;
+  --tint-clay: #3a2824;
+  --tint-olive: #35301f;
+  --tape-amber: rgb(240 200 140 / 0.75);
+  --tape-coral: rgb(200 99 93 / 0.45);
+}
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-chip: var(--chip);
+  --color-subtle-foreground: var(--subtle-foreground);
+  --color-coral-soft: var(--coral-soft);
+  --color-coral-tint: var(--coral-tint);
+  --color-coral-hover: var(--coral-hover);
+  --color-sage: var(--sage);
+  --color-sage-soft: var(--sage-soft);
+  --color-forest: var(--forest);
+  --color-forest-deep: var(--forest-deep);
+  --color-forest-card: var(--forest-card);
+  --color-forest-line: var(--forest-line);
+  --color-forest-muted: var(--forest-muted);
+  --color-forest-text: var(--forest-text);
+  --color-slate: var(--slate);
+  --color-print: var(--print);
+  --color-print-ink: var(--print-ink);
+  --color-print-ink-muted: var(--print-ink-muted);
+  --color-tint-forest: var(--tint-forest);
+  --color-tint-slate: var(--tint-slate);
+  --color-tint-clay: var(--tint-clay);
+  --color-tint-olive: var(--tint-olive);
+  --color-tape-amber: var(--tape-amber);
+  --color-tape-coral: var(--tape-coral);
+
+  --font-sans: var(--font-public-sans), system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-heading: var(--font-display);
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --shadow-print: 0 10px 24px rgb(0 0 0 / 0.5);
+  --shadow-print-lg: 0 14px 30px rgb(0 0 0 / 0.55);
+
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -48,83 +118,60 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-:root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-}
-
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
-}
-
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
-  body {
-    @apply bg-background text-foreground;
-  }
   html {
     @apply font-sans;
+    scroll-behavior: smooth;
   }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  a {
+    @apply text-coral-soft hover:text-coral-hover;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+}
+
+/* Staff lines draw in on load. pathLength="1" on each path keeps the dash length right at any
+   width, because the strokes are non-scaling. */
+@keyframes staff-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.staff-draw path {
+  stroke-dasharray: 1;
+  animation: staff-draw 5s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .staff-draw path {
+    animation: none;
+    stroke-dasharray: none;
+  }
+}
+
+/* Hero atmosphere: a slate glow top right, a coral glow bottom left, fine dot grain. */
+.glow-atmosphere {
+  background:
+    radial-gradient(900px 560px at 82% 20%, rgb(88 112 166 / 0.26), transparent 70%),
+    radial-gradient(800px 520px at 6% 92%, rgb(200 99 93 / 0.2), transparent 70%);
+}
+
+.grain {
+  background-image: radial-gradient(rgb(238 235 228 / 0.05) 1px, transparent 1.2px);
+  background-size: 5px 5px;
 }
