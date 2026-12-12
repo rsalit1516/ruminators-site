@@ -74,7 +74,7 @@ lockfile, run `npm install --legacy-peer-deps` first, then a plain `npm install`
 app/              # routes: /, /events, /music, /contact
 components/       # UI, organized by area
   ui/             # shadcn/ui components; do not edit directly
-content/          # editable site content (Markdown/JSON); see content/README.md
+content/          # editable site content (JSON); see docs/content.md
 lib/              # loaders, feed client, helpers
 public/           # static assets and photos
 ```
@@ -99,7 +99,10 @@ public/           # static assets and photos
 
 - **Gigs:** fetched server-side from `GIG_FEED_URL` with revalidation every few minutes. If the feed
   fails, serve the last good data; never break the page.
-- **Content:** read from `content/` through typed loaders in `lib/`.
+- **Content:** `await` the loaders in `lib/content/` (`getBand()`, `getMembers()`, `getPhotos()`, …);
+  never import the JSON directly. Schemas are in `lib/content/schema.ts`. Server-only: don't import
+  them from Client Components, or the validator ships to the browser.
+- **Photos:** add with `npm run add-photo` (resizes, strips GPS metadata); see `docs/content.md`.
 - **Secrets and recipient addresses** (`CONTACT_RECIPIENTS`, `RESEND_API_KEY`, Turnstile keys) are
   Azure app settings, never committed. `.env.example` documents every variable; local values go in
   `.env.local`.

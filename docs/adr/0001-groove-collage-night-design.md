@@ -63,6 +63,5 @@ from typecheck and lint, and #6 adapts them into app code. The main changes:
 
 - #6 builds tokens, fonts, logo, staff lines, collage, prints, header and footer, gig card.
 - #8 builds Home from those parts; #9 reuses the gig card for Events.
-- The real band photos from the concept work moved to `public/images/` for the collage and band
-  prints. Which guitarist is in `guitar-1.webp` and `guitar-2.webp` still needs confirming.
+- The band photos live in `public/images/`, named by player (#7).
 - A future day (light) theme is possible from `reference/home-day.html`, but is not planned.
