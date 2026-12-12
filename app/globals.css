@@ -128,3 +128,13 @@
     @apply font-sans;
   }
 }
+/* Design concept A (#5): paper grain and poster sunburst. Removed with the concept routes in #6. */
+.concept-a-paper {
+  background-image: radial-gradient(rgb(74 46 31 / 0.06) 1px, transparent 1px);
+  background-size: 6px 6px;
+}
+
+.concept-a-sunburst {
+  background-image: repeating-conic-gradient(from 0deg at 50% 40%, #e0a526 0deg 8deg, transparent 8deg 22.5deg);
+  mask-image: radial-gradient(circle at 50% 40%, black 10%, transparent 70%);
+}
