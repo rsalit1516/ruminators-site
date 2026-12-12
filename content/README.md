@@ -1,8 +1,8 @@
 # Site content
 
-Editable site content lives here as Markdown and JSON files: band intro, members, social links,
-contact text and featured videos. Pages render from these files, so content changes are ordinary
-PRs that are reviewed on staging before release.
+The site's words, links, video and photo list, as JSON. Pages read these files through the loaders
+in `lib/content/`, which check them, so a mistake fails CI instead of reaching the site.
 
-The content model and loaders are built in #7. Gigs are not stored here; they come from the
-setlists app's public feed (#9).
+**How to edit them and add photos: [`docs/content.md`](../docs/content.md).**
+
+Gigs are not stored here; they come from the setlists app's public feed (#9).
