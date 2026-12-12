@@ -84,6 +84,7 @@ public/           # static assets and photos
 - **Original artwork only.** Nothing derived from Grateful Dead imagery: no dancing bears,
   skeletons or skulls, Steal Your Face lightning-bolt skull, roses with skulls, or terrapins. Build
   on the band's own name instead (ruminate: thinking it over, long jams, the cud-chewing cow).
+  This is about what we add: artwork already visible in the band's existing photos is fine.
 - The logo is one shared component/asset so a professional logo can replace it in one place.
 - **Mobile-first.** Default styles target phones; scale up with `sm:`, `md:`, `lg:`. Touch targets
   are at least 44×44px. Check layouts at 375px, 768px and 1280px.
@@ -103,6 +104,9 @@ public/           # static assets and photos
   never import the JSON directly. Schemas are in `lib/content/schema.ts`. Server-only: don't import
   them from Client Components, or the validator ships to the browser.
 - **Photos:** add with `npm run add-photo` (resizes, strips GPS metadata); see `docs/content.md`.
+- **Photo credits must be visible.** The photographers' permission depends on attribution, so any
+  page that shows a photo with a `credit` shows the credit too. This matters most for cropped photos
+  (member portraits, collage), where the signature may be cut off.
 - **Secrets and recipient addresses** (`CONTACT_RECIPIENTS`, `RESEND_API_KEY`, Turnstile keys) are
   Azure app settings, never committed. `.env.example` documents every variable; local values go in
   `.env.local`.

@@ -66,7 +66,8 @@ the channel id with the leading `UC` changed to `UU`.
    ```
 
    - `alt` describes the photo for people who can't see it.
-   - `credit` is optional. Include it whenever you know who took the photo.
+   - `credit` is the photographer. Leave it out only if the photo isn't a professional's. The
+     photographers let the band use their work on condition that they're credited.
 
 3. To use it in the home page collage, put its `id` in `hero.collage` in `content/home.json`. The
    collage takes exactly five.
@@ -75,7 +76,7 @@ the channel id with the leading `UC` changed to `UU`.
 
 - **This repo is public**, and a photo stays in its history even after it's deleted. Never commit an
   original straight from a phone.
-- Make sure the photographer is happy for the band to use it, and don't crop out their signature
-  in the gallery.
-- No Grateful Dead artwork: skip photos where the skull, bears or similar are clearly visible on the
-  backdrop, drum head or a shirt.
+- Make sure the photographer is happy for the band to use it. Brian Sugerman and Mitch Levine have
+  agreed, with attribution. Don't crop their signatures out of gallery photos.
+- Artwork already in the band's existing photos (backdrop, drum head) is fine. Don't introduce new
+  trademarked images, such as Grateful Dead skulls or bears.
