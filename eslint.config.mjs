@@ -15,6 +15,8 @@ const eslintConfig = defineConfig([
     ".claude/worktrees/**",
     // plain node build helpers, not app code
     "scripts/**",
+    // design handoff starters: reference only, adapted into app code in #6
+    "docs/**",
   ]),
 ]);
 
