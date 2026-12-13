@@ -28,6 +28,7 @@ up the Free plan's preview quota. Review happens on the staging site after mergi
 **Going live is a DNS change, not a deploy.** Until the launch story (#13) points
 `theruminatorsband.com` at the production app, production only answers on its Azure hostname, and
 the old GoDaddy site stays live. Deploying to production before launch is safe.
+Records, nameservers and how to change them are in [dns.md](dns.md).
 
 ## Settings
 
