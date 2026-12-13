@@ -42,4 +42,5 @@ const info = await image
   .toFile(output)
 
 console.log(`${output}  ${info.width}x${info.height}  ${Math.round(info.size / 1024)} KB`)
-console.log(`Use "/images/${name}.webp" in content/.`)
+console.log(`For content/: "src": "/images/${name}.webp", "width": ${info.width}, "height": ${info.height}`)
+console.log('(width and height are for content/photos.json only)')

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatClockTime, formatGigDate, formatTimeRange } from '@/lib/gig-format'
+import { formatClockTime, formatGigDate, formatTimeRange } from '@/lib/gigs/format'
 
 describe('formatGigDate', () => {
   it('formats a calendar date as weekday and month-day', () => {
