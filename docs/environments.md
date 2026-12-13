@@ -5,7 +5,7 @@
 | Branch | `develop` | `main` |
 | Azure Static Web App | `ruminators-site-staging` (rg `ruminators-site-staging-rg`) | `ruminators-site-prod` (rg `ruminators-site-prod-rg`) |
 | Plan / region | Free, East US 2 | Free, East US 2 |
-| URL | https://mango-grass-03f7fd60f.3.azurestaticapps.net (later `staging.theruminatorsband.com`, #4) | https://kind-island-0fd1cab0f.6.azurestaticapps.net (later `theruminatorsband.com`, #13) |
+| URL | https://staging.theruminatorsband.com (also https://mango-grass-03f7fd60f.3.azurestaticapps.net) | https://kind-island-0fd1cab0f.6.azurestaticapps.net (later `theruminatorsband.com`, #13) |
 | Deploys | Automatically on push to `develop` | On push to `main`, **after the owner approves** |
 | Workflow | `.github/workflows/deploy-staging.yml` | `.github/workflows/deploy-production.yml` |
 | Search engines | Blocked: `X-Robots-Tag: noindex, nofollow` on every response and a disallow-all `robots.txt` | Allowed |
@@ -28,6 +28,7 @@ up the Free plan's preview quota. Review happens on the staging site after mergi
 **Going live is a DNS change, not a deploy.** Until the launch story (#13) points
 `theruminatorsband.com` at the production app, production only answers on its Azure hostname, and
 the old GoDaddy site stays live. Deploying to production before launch is safe.
+Records, nameservers and how to change them are in [dns.md](dns.md).
 
 ## Settings
 
