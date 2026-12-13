@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { membersSchema, parseContent, photosSchema, socialLinksSchema, videosSchema } from '@/lib/content/schema'
 
-const photo = { id: 'a', src: '/images/gallery/a.webp', alt: 'A photo' }
+const photo = { id: 'a', src: '/images/gallery/a.webp', alt: 'A photo', width: 1600, height: 900 }
 
 describe('parseContent', () => {
   it('returns the data when it is valid, with optional fields left out', () => {
@@ -41,5 +41,6 @@ describe('content rules', () => {
     expect(photosSchema.safeParse([{ ...photo, alt: ' ' }]).success).toBe(false)
     expect(photosSchema.safeParse([{ ...photo, src: '/images/IMG 1.JPG' }]).success).toBe(false)
     expect(photosSchema.safeParse([photo, photo]).success).toBe(false)
+    expect(photosSchema.safeParse([{ ...photo, width: undefined }]).success).toBe(false)
   })
 })

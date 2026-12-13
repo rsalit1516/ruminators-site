@@ -1,5 +1,6 @@
 import { existsSync } from 'node:fs'
 import path from 'node:path'
+import sharp from 'sharp'
 import { describe, expect, it } from 'vitest'
 import {
   getBand,
@@ -13,8 +14,8 @@ import {
 } from '@/lib/content'
 
 const photos = [
-  { id: 'a', src: '/images/gallery/a.webp', alt: 'A' },
-  { id: 'b', src: '/images/gallery/b.webp', alt: 'B' },
+  { id: 'a', src: '/images/gallery/a.webp', alt: 'A', width: 4, height: 3 },
+  { id: 'b', src: '/images/gallery/b.webp', alt: 'B', width: 4, height: 3 },
 ]
 
 describe('resolvePhotos', () => {
@@ -40,6 +41,14 @@ describe('the content files', () => {
       .map((p) => p.src)
       .filter((src) => !existsSync(path.join(process.cwd(), 'public', src)))
     expect(missing).toEqual([])
+  })
+
+  it('give each gallery photo its real size', async () => {
+    const photos = await getPhotos()
+    const real = await Promise.all(photos.map((p) => sharp(path.join(process.cwd(), 'public', p.src)).metadata()))
+    expect(photos.map((p) => [p.id, p.width, p.height])).toEqual(
+      photos.map((p, i) => [p.id, real[i].width, real[i].height]),
+    )
   })
 
   it('contain no email addresses or phone numbers, since the repo is public', async () => {

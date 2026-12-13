@@ -37,7 +37,7 @@ Records, nameservers and how to change them are in [dns.md](dns.md).
 | `NOINDEX` | Staging deploy workflow (`env`) | **Build-time.** Next.js bakes the header and `robots.txt` in at build, so this can't be an Azure app setting. |
 | `CONTACT_RECIPIENTS`, `RESEND_API_KEY`, `CONTACT_FROM`, `TURNSTILE_SECRET_KEY` | Azure app settings per app (#11) | Runtime, read by the contact Server Action. Staging sends to the owner only. |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | GitHub environment **variable**, passed by the deploy workflows (#11) | Build-time (inlined into client code). Without it, `/contact` shows a "not ready yet" note instead of the form. |
-| `GIG_FEED_URL` | Azure app settings per app (#9) | Staging: the setlists dev feed until rsalit1516/setlists#161 is in production. |
+| `GIG_FEED_URL` | Azure app settings per app (#9) | Runtime. `https://<setlists app>/api/public/bands/ruminators/gigs`. Staging: the setlists dev feed until rsalit1516/setlists#161 is in production. Without it, the pages say the dates won't load. |
 
 All settings are documented in `.env.example`.
 

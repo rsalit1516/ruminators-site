@@ -60,11 +60,14 @@ the channel id with the leading `UC` changed to `UU`.
    {
      "id": "jon-keys",
      "src": "/images/gallery/jon-keys.webp",
+     "width": 1350,
+     "height": 1011,
      "alt": "Jon Gaiman playing keyboards",
      "credit": "Photographer’s name"
    }
    ```
 
+   - `width` and `height` are the prepared photo's size. `add-photo` prints them.
    - `alt` describes the photo for people who can't see it.
    - `credit` is the photographer. Leave it out only if the photo isn't a professional's. The
      photographers let the band use their work on condition that they're credited.

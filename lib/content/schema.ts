@@ -6,6 +6,8 @@ const imagePath = z
   .string()
   .regex(/^\/images\/[a-z0-9/-]+\.webp$/, 'must look like /images/folder/name.webp (see docs/content.md)')
 
+const pixels = z.int().positive()
+
 const photoSchema = z.strictObject({
   src: imagePath,
   alt: text,
@@ -46,7 +48,13 @@ export const videosSchema = z.strictObject({
 })
 
 export const photosSchema = z
-  .array(photoSchema.extend({ id: z.string().regex(/^[a-z0-9-]+$/, 'must be lowercase-with-dashes') }))
+  .array(
+    photoSchema.extend({
+      id: z.string().regex(/^[a-z0-9-]+$/, 'must be lowercase-with-dashes'),
+      width: pixels,
+      height: pixels,
+    }),
+  )
   .refine((photos) => new Set(photos.map((p) => p.id)).size === photos.length, 'photo ids must be unique')
 
 export const homeSchema = z.strictObject({
