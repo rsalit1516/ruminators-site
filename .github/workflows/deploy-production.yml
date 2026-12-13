@@ -33,3 +33,5 @@ jobs:
           app_location: /
           api_location: ""
           output_location: ""
+        env:
+          NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.NEXT_PUBLIC_TURNSTILE_SITE_KEY }}
