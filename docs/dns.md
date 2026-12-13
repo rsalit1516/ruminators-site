@@ -1,7 +1,8 @@
 # DNS for theruminatorsband.com
 
-**Status (2026-12-13):** the Azure zone is ready, but GoDaddy's nameservers still answer for the
-domain. Changes in Azure have no public effect until the nameservers are switched (below).
+Azure DNS has answered for the domain since 2026-12-13, when the nameservers were switched from
+GoDaddy. **Changes to the Azure zone are live.** The root and `www` still show the old GoDaddy site
+until launch (#13).
 
 | | |
 |---|---|
@@ -22,48 +23,46 @@ The lock blocks deleting the zone but still allows every other record to be chan
 |---|---|---|---|---|
 | `@` | A | `76.223.105.230`, `13.248.243.5` | 3600 | GoDaddy Website Builder, the live site until #13 |
 | `www` | CNAME | `theruminatorsband.com` | 3600 | Follows the root |
+| `staging` | CNAME | `mango-grass-03f7fd60f.3.azurestaticapps.net` | 3600 | This site's staging app |
+| `setlist` | CNAME | `proud-ocean-04af2510f.7.azurestaticapps.net` | 3600 | Setlists production app (rsalit1516/setlists#149) |
 
 Azure manages the `@` NS and SOA records. Update this table whenever a record changes.
 
-These match GoDaddy's zone export of 2026-12-13, with one deliberate omission: `_domainconnect`, which
-only serves GoDaddy's own setup tool. The domain has no MX or TXT records, so no email depends on it.
+The root and `www` were copied from GoDaddy's zone export of 2026-12-13. One record was left out on
+purpose: `_domainconnect`, which only serves GoDaddy's own setup tool. The domain had no MX or TXT
+records, so no email depended on it.
 
-GoDaddy manages the root record as "WebsiteBuilder Site" rather than as fixed addresses. After the
-switch, our copy won't follow if GoDaddy changes those IPs. If the old site stops loading before
-launch, check that first.
+GoDaddy managed the root record as "WebsiteBuilder Site" rather than as fixed addresses, so our copy
+won't follow if GoDaddy changes those IPs. If the old site stops loading before launch,
+check that first.
 
 ### Planned
 
 | Name | Type | Value | When |
 |---|---|---|---|
-| `staging` | CNAME | `mango-grass-03f7fd60f.3.azurestaticapps.net` | After the switch (#4) |
-| `setlist` | CNAME | `proud-ocean-04af2510f.7.azurestaticapps.net` | After the switch (#4, rsalit1516/setlists#149) |
 | Resend verification | TXT, MX or CNAME, as Resend specifies | From the Resend dashboard | #11 |
 | `@` | A (alias) | `ruminators-site-prod` | Launch (#13) |
 | `www` | CNAME | `kind-island-0fd1cab0f.6.azurestaticapps.net` | Launch (#13) |
 
-## Switching the nameservers
+## Nameservers
 
-The GoDaddy account owner does this:
-
-1. Confirm auto-renew is on.
-2. Replace the two GoDaddy nameservers with the four Azure ones above. Change nothing else: the
-   registration and the Website Builder plan both stay.
-
-Then check the result, allowing up to 48 hours for it to reach everyone:
+Only the GoDaddy account owner can change these. To check them and the live site:
 
 ```bash
 nslookup -type=NS theruminatorsband.com 8.8.8.8     # the four azure-dns servers
-nslookup theruminatorsband.com 8.8.8.8              # the two GoDaddy IPs
-curl -I https://theruminatorsband.com               # the GoDaddy site still loads
+nslookup theruminatorsband.com 8.8.8.8              # the two GoDaddy IPs, until launch
+curl -I https://theruminatorsband.com
 curl -I https://www.theruminatorsband.com
 ```
 
-**To undo it,** set the nameservers back to `ns21.domaincontrol.com` and `ns22.domaincontrol.com`.
+**To go back to GoDaddy DNS,** set the nameservers to `ns21.domaincontrol.com` and
+`ns22.domaincontrol.com`. GoDaddy's zone doesn't have the subdomains added in Azure, so those would
+stop working.
 
 ## Adding a subdomain
 
-Only works after the switch, because Azure checks the public record. For staging:
+Create the CNAME first: Azure checks the public record, then issues the HTTPS certificate. This is how
+staging was added:
 
 ```bash
 az network dns record-set cname set-record -g ruminators-dns-rg -z theruminatorsband.com \
