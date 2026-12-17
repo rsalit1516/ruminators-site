@@ -1,3 +1,6 @@
+﻿import type { MetadataRoute } from 'next'
+import { siteUrl } from './seo'
+
 type Env = Record<string, string | undefined>
 
 export function isNoIndex(env: Env = process.env): boolean {
@@ -14,8 +17,10 @@ export function noIndexHeaders(env: Env = process.env) {
   ]
 }
 
-export function robotsRules(env: Env = process.env) {
-  return isNoIndex(env)
-    ? { userAgent: '*', disallow: '/' }
-    : { userAgent: '*', allow: '/' }
+export function robotsConfig(env: Env = process.env): MetadataRoute.Robots {
+  if (isNoIndex(env)) return { rules: { userAgent: '*', disallow: '/' } }
+  return {
+    rules: { userAgent: '*', allow: '/' },
+    sitemap: new URL('/sitemap.xml', siteUrl(env.SITE_URL)).toString(),
+  }
 }

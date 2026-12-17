@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { isNoIndex, noIndexHeaders, robotsRules } from './indexing'
+import { isNoIndex, noIndexHeaders, robotsConfig } from './indexing'
 
 describe('isNoIndex', () => {
   it('is true only when NOINDEX is "true" (case and whitespace tolerant)', () => {
@@ -27,12 +27,19 @@ describe('noIndexHeaders', () => {
   })
 })
 
-describe('robotsRules', () => {
-  it('blocks all crawlers on staging', () => {
-    expect(robotsRules({ NOINDEX: 'true' })).toEqual({ userAgent: '*', disallow: '/' })
+describe('robotsConfig', () => {
+  it('blocks all crawlers on staging and lists no sitemap', () => {
+    expect(robotsConfig({ NOINDEX: 'true' })).toEqual({ rules: { userAgent: '*', disallow: '/' } })
   })
 
-  it('allows crawlers on production', () => {
-    expect(robotsRules({})).toEqual({ userAgent: '*', allow: '/' })
+  it('allows crawlers on production and points to the sitemap on the site URL', () => {
+    expect(robotsConfig({ SITE_URL: 'https://example.azurestaticapps.net' })).toEqual({
+      rules: { userAgent: '*', allow: '/' },
+      sitemap: 'https://example.azurestaticapps.net/sitemap.xml',
+    })
+  })
+
+  it('uses the band domain when SITE_URL is unset', () => {
+    expect(robotsConfig({}).sitemap).toBe('https://theruminatorsband.com/sitemap.xml')
   })
 })

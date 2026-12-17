@@ -4,8 +4,14 @@ import { OrbitRings } from '@/components/decor/orbit-rings'
 import { SocialLinks } from '@/components/layout/social-links'
 import { Container, SectionHeading } from '@/components/site/section'
 import { getContactCopy, getSocialLinks } from '@/lib/content'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = { title: 'Contact | The Ruminators' }
+export const metadata: Metadata = pageMetadata({
+  title: 'Contact | The Ruminators',
+  description:
+    'Book The Ruminators for a private event, house or block party, or charity fundraiser in South Florida, or just say hello.',
+  path: '/contact',
+})
 
 export default async function ContactPage() {
   const [copy, socialLinks] = await Promise.all([getContactCopy(), getSocialLinks()])

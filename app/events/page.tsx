@@ -4,8 +4,14 @@ import { PhotoGallery } from '@/components/events/photo-gallery'
 import { UpcomingGigs } from '@/components/gigs/upcoming-gigs'
 import { Accent, Container, SectionHeading } from '@/components/site/section'
 import { getPhotos } from '@/lib/content'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = { title: 'Events | The Ruminators' }
+export const metadata: Metadata = pageMetadata({
+  title: 'Events | The Ruminators',
+  description:
+    'Where to catch The Ruminators next: upcoming classic rock and jam shows across South Florida, with dates, times and venues.',
+  path: '/events',
+})
 
 export default async function EventsPage() {
   const photos = await getPhotos()

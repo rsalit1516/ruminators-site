@@ -4,9 +4,15 @@ import { YouTubePlayer } from '@/components/music/youtube-player'
 import { Accent, Container, SectionHeading } from '@/components/site/section'
 import { buttonVariants } from '@/components/ui/button'
 import { getSocialLinks, getVideos } from '@/lib/content'
+import { pageMetadata } from '@/lib/seo'
 import { playlistEmbedUrl, subscribeUrl, thumbnailUrl, videoEmbedUrl } from '@/lib/youtube'
 
-export const metadata: Metadata = { title: 'Music | The Ruminators' }
+export const metadata: Metadata = pageMetadata({
+  title: 'Music | The Ruminators',
+  description:
+    'Watch The Ruminators play: live videos of classic rock covers and long jams from the band’s YouTube channel.',
+  path: '/music',
+})
 
 export default async function MusicPage() {
   const [videos, links] = await Promise.all([getVideos(), getSocialLinks()])
