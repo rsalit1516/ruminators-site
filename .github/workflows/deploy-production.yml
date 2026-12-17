@@ -34,4 +34,7 @@ jobs:
           api_location: ""
           output_location: ""
         env:
+          # The address in share previews, canonical links and the sitemap. Launch (#13) changes
+          # it to https://theruminatorsband.com when the domain moves to this app.
+          SITE_URL: https://kind-island-0fd1cab0f.6.azurestaticapps.net
           NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.NEXT_PUBLIC_TURNSTILE_SITE_KEY }}

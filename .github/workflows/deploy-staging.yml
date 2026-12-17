@@ -34,4 +34,5 @@ jobs:
           output_location: ""
         env:
           NOINDEX: "true"
+          SITE_URL: https://staging.theruminatorsband.com
           NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.NEXT_PUBLIC_TURNSTILE_SITE_KEY }}
