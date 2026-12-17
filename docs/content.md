@@ -34,7 +34,8 @@ Entries are counted from 0, so `[2]` is the third one.
 ## Videos
 
 `featured.id` is the 11 characters after `watch?v=` in a YouTube link. For
-`https://www.youtube.com/watch?v=4BiFoDGr-f8` it is `4BiFoDGr-f8`.
+`https://www.youtube.com/watch?v=4BiFoDGr-f8` it is `4BiFoDGr-f8`. It can be on any channel, and
+`title` is what the Music page shows under it.
 
 `playlistId` is the channel's automatic "uploads" playlist, so new videos appear on their own. It is
 the channel id with the leading `UC` changed to `UU`.
