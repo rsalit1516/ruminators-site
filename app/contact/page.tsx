@@ -15,7 +15,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default async function ContactPage() {
   const [copy, socialLinks] = await Promise.all([getContactCopy(), getSocialLinks()])
-  const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY
+  const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim()
   return (
     <section className="relative isolate flex-1 overflow-hidden">
       <OrbitRings className="absolute -bottom-52 -left-52 -z-10 size-[560px] opacity-15" />
