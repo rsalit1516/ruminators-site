@@ -1,26 +1,31 @@
 import { PhotoPrint, type Photo, type PrintTint } from '@/components/photos/photo-print'
 import { cn } from '@/lib/utils'
 
-// Positions are percentages of a square box, so the collage scales down intact. DOM order is
-// stacking order: the crowd print sits over the top two, keys and drums over the crowd.
-const FRAMES: { className: string; tint: PrintTint }[] = [
-  { className: 'left-[4%] top-[6%] w-1/2 aspect-[4/5] -rotate-6', tint: 'forest' },
-  { className: 'right-[2%] top-0 w-[44%] aspect-square rotate-[4.5deg]', tint: 'slate' },
-  { className: 'left-[34%] top-[40%] w-[46%] aspect-[4/3] -rotate-2 shadow-print-lg', tint: 'clay' },
-  { className: 'left-0 bottom-[4%] w-[38%] aspect-square rotate-[5deg]', tint: 'olive' },
-  { className: 'right-0 bottom-0 w-[34%] aspect-[3/4] -rotate-[7deg]', tint: 'forest' },
+const SMALL = '(max-width: 640px) 41vw, 255px'
+const LARGE = '(max-width: 640px) 74vw, 460px'
+
+// Positions are percentages of the box, so the collage scales down intact. DOM order is stacking
+// order: the band print sits over the top two, and the bottom three sit over the band print, so
+// overlaps fall on guitars and stage floor instead of faces.
+const FRAMES: { className: string; tint: PrintTint; sizes: string }[] = [
+  { className: 'left-[5%] top-[1%] w-[41%] aspect-[4/5] -rotate-6', tint: 'forest', sizes: SMALL },
+  { className: 'right-[5%] top-0 w-[41%] aspect-[4/5] rotate-[5deg]', tint: 'slate', sizes: SMALL },
+  { className: 'left-[13%] top-[31%] w-[74%] aspect-[16/10] -rotate-2 shadow-print-lg', tint: 'clay', sizes: LARGE },
+  { className: 'left-0 bottom-[2%] w-[34%] aspect-[4/5] rotate-[5deg]', tint: 'olive', sizes: SMALL },
+  { className: 'left-[33%] bottom-0 w-[34%] aspect-[4/5] -rotate-2', tint: 'slate', sizes: SMALL },
+  { className: 'right-0 bottom-[2%] w-[34%] aspect-[4/5] -rotate-[6deg]', tint: 'forest', sizes: SMALL },
 ]
 
 const TAPE = [
-  'left-[20%] top-[3%] w-[18%] -rotate-[10deg] bg-tape-amber',
-  'right-[14%] -top-[2%] w-[16%] rotate-[8deg] bg-tape-coral',
-  'left-[50%] top-[37%] w-[16%] -rotate-[4deg] bg-tape-amber',
+  'left-[16%] -top-[1%] w-[18%] -rotate-[10deg] bg-tape-amber',
+  'right-[16%] -top-[2%] w-[16%] rotate-[8deg] bg-tape-coral',
+  'left-[42%] top-[29%] w-[16%] -rotate-[4deg] bg-tape-amber',
 ]
 
-/** Five prints scattered and overlapping, held on with tape. Takes the first five photos. */
+/** Six taped-on, overlapping prints: the third photo in the middle, the other five around it. */
 export function PhotoCollage({ photos, className }: { photos: Photo[]; className?: string }) {
   return (
-    <div className={cn('relative mx-auto aspect-square w-full max-w-[620px]', className)}>
+    <div className={cn('relative mx-auto aspect-[5/6] w-full max-w-[620px]', className)}>
       {FRAMES.map((frame, i) => {
         const photo = photos[i]
         if (!photo) return null
@@ -30,7 +35,7 @@ export function PhotoCollage({ photos, className }: { photos: Photo[]; className
             photo={photo}
             tint={frame.tint}
             className={cn('absolute', frame.className)}
-            sizes="(max-width: 640px) 50vw, 310px"
+            sizes={frame.sizes}
             preload={i === 0}
           />
         )

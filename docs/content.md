@@ -8,7 +8,7 @@ Upcoming gigs are **not** here. They come from the setlists app.
 | To change | Edit |
 |---|---|
 | Band name, tagline, "Welcome to the show" intro | `content/band.json` |
-| Home page wording and the five collage photos | `content/home.json` |
+| Home page wording and the six collage photos | `content/home.json` |
 | Members: name, instrument, photo, optional `bio` | `content/members.json` |
 | Contact and booking text | `content/contact.json` |
 | Facebook, Instagram and YouTube links | `content/links.json` |
@@ -74,7 +74,8 @@ the channel id with the leading `UC` changed to `UU`.
      photographers let the band use their work on condition that they're credited.
 
 3. To use it in the home page collage, put its `id` in `hero.collage` in `content/home.json`. The
-   collage takes exactly five.
+   collage takes exactly six, in this order: top left, top right, **middle (the full band)**, bottom
+   left, bottom center, bottom right.
 
 ### Before you add one
 
