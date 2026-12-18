@@ -1,0 +1,27 @@
+[
+  {
+    "name": "Rich Salit",
+    "instrument": "Guitar & vocals",
+    "photo": { "src": "/images/members/rich.webp", "alt": "Rich Salit singing at the microphone", "credit": "Brian Sugerman Photography" }
+  },
+  {
+    "name": "Scott Tunis",
+    "instrument": "Guitar & vocals",
+    "photo": { "src": "/images/members/scott.webp", "alt": "Scott Tunis playing guitar, eyes closed, in a dark hat", "credit": "Brian Sugerman Photography" }
+  },
+  {
+    "name": "Jon Gaiman",
+    "instrument": "Keys & vocals",
+    "photo": { "src": "/images/members/jon.webp", "alt": "Jon Gaiman playing keyboards", "credit": "Mitch Levine Photography" }
+  },
+  {
+    "name": "Andrew Guerrero",
+    "instrument": "Bass & vocals",
+    "photo": { "src": "/images/members/andrew.webp", "alt": "Andrew Guerrero smiling on stage", "credit": "Brian Sugerman Photography" }
+  },
+  {
+    "name": "Jeff Zbar",
+    "instrument": "Drums & vocals",
+    "photo": { "src": "/images/members/jeff.webp", "alt": "Jeff Zbar at the drums", "credit": "Brian Sugerman Photography" }
+  }
+]

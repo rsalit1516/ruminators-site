@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fraunces, Geist_Mono, Public_Sans } from "next/font/google";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { pageMetadata, siteUrl } from "@/lib/seo";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -22,8 +23,14 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "The Ruminators",
-  description: "South Florida classic rock and jam band.",
+  metadataBase: siteUrl(),
+  ...pageMetadata({
+    title: "The Ruminators | South Florida classic rock and jam band",
+    description:
+      "Classic rock and rhythm & blues from the British Invasion to the Summer of Love and beyond, played the long way around. Shows, videos and booking.",
+    path: "/",
+  }),
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({
