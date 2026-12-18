@@ -2,7 +2,7 @@
   "hero": {
     "subline": "Songs worth chewing on, played the long way around.",
     "body": "Classic rock and rhythm & blues from the British Invasion through the Summer of Love to newer tunes, with room to wander between them.",
-    "collage": [ "rich-guitar",  "jeff-singing",  "crowd-and-stage", "andrew-smiling", "scott-singing" "jon-organ",]
+    "collage": ["rich-guitar", "jeff-singing", "band-garden-stage", "andrew-smiling", "scott-singing", "jon-organ"]
   },
   "band": {
     "heading": "Five ruminators,",

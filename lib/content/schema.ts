@@ -61,7 +61,7 @@ export const homeSchema = z.strictObject({
   hero: z.strictObject({
     subline: text,
     body: text,
-    collage: z.array(text).length(5, 'the collage takes exactly 5 photo ids'),
+    collage: z.array(text).length(6, 'the collage takes exactly 6 photo ids'),
   }),
   band: sectionCopySchema,
   booking: sectionCopySchema,
